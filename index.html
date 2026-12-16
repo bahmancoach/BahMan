@@ -1605,3 +1605,39 @@ a[aria-label="Packages" i] {
   }
 })();
 </script>
+<!-- Homepage headline only -->
+<style>
+.bhm-headline-only{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3%;pointer-events:none;color:#f4ede3;text-shadow:0 2px 5px #000;font-family:Arial,sans-serif;font-style:italic;font-weight:900;line-height:1;white-space:nowrap}
+.bhm-headline-only strong{font-size:clamp(18px,6.1vw,73px);letter-spacing:-.035em}
+.bhm-headline-only span{font-size:clamp(13px,4.25vw,51px);letter-spacing:-.025em}
+</style>
+<script>
+(function(){
+function run(){
+ const hero=document.querySelector('.hero');
+ const img=hero?.querySelector('img[alt="TRAIN. FIGHT. MOVE."]');
+ const smoke=[...hero.querySelectorAll('.tile')].find(t=>parseFloat(t.style.top)>93)?.querySelector('img');
+ if(!img||!smoke)return;
+ Promise.all([img,smoke].map(i=>i.decode())).then(()=>{
+ const w=img.naturalWidth,h=img.naturalHeight;
+ const c=document.createElement('canvas');c.width=w;c.height=h;
+ const ctx=c.getContext('2d');ctx.drawImage(img,0,0);
+ const layer=document.createElement('canvas');layer.width=w;layer.height=h;
+ const l=layer.getContext('2d');l.drawImage(smoke,0,0,w,h);
+ l.globalCompositeOperation='destination-in';
+ const g=l.createLinearGradient(0,0,w,0);
+ [[0,0],[.17,0],[.198,1],[.845,1],[.89,0],[1,0]].forEach(([p,a])=>g.addColorStop(p,'rgba(0,0,0,'+a+')'));
+ l.fillStyle=g;l.fillRect(0,0,w,h);
+ l.globalCompositeOperation='destination-in';
+ const v=l.createLinearGradient(0,0,0,h);
+ [[0,0],[.13,1],[.95,1],[1,0]].forEach(([p,a])=>v.addColorStop(p,'rgba(0,0,0,'+a+')'));
+ l.fillStyle=v;l.fillRect(0,0,w,h);
+ ctx.drawImage(layer,0,0);
+ img.src=c.toDataURL('image/png');img.alt='';
+ const title=document.createElement('div');title.className='bhm-headline-only';title.innerHTML='<strong>PERSONAL TRAINER</strong><span>TRAIN. FIGHT. MOVE.</span>';
+ img.parentElement.append(title);
+ }).catch(console.error);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();
+</script>
