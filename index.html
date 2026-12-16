@@ -1393,3 +1393,198 @@ a[aria-label="Packages" i] {
 
 })();
 </script>
+<style>
+#bhm-intro-section {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: #101010;
+  background-size: cover;
+  background-position: center;
+}
+
+#bhm-intro-section video {
+  display: block;
+  width: 100%;
+  max-width: 850px;
+  height: auto;
+  margin: auto;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(
+    ellipse, black 40%, transparent 78%
+  );
+  mask-image: radial-gradient(
+    ellipse, black 40%, transparent 78%
+  );
+}
+</style>
+
+<script>
+(function () {
+  function start() {
+    const hero = document.querySelector('.hero');
+    if (!hero) return;
+
+    const image = s => 'data:image/webp;base64,' + s;
+
+    const packages = image(
+      'UklGRmgAAABXRUJQVlA4IFwAAACwBACdASpcADgAPwGAs1crJ6QjoWoZYCAJaQDT2ARltNKA9QCpexfdUu3ecyoAAP7vuuFE7uyVVMa6cVk0cEEKdJ4dsfM4PygkgWH226UCRhBq5fJNQXNvvwAAAA=='
+    );
+
+    const boxing = image(
+      'UklGRqoDAABXRUJQVlA4IJ4DAAAQEwCdASqFAEMAPsFWpU8npCMiJbgKmPAYCWkAFtJXTvmOIey2/O+OXfTKB+zeZn1o5UnwNzrX9n49Pq/2CiU/VyvHTumCv/fYrm28RbmegrGBdgBbIDZ2w0+osiDhPlUP9D2RstAo6E95kQPQuNYudwXIs79yU9T9IwwMZFojpbT7Yyf1pIpRX6s68SYXhylrAJE+YAC9MLmOEXXp+cJi4AD+91XwrWc8WTP0pr+vDafgFdhn4jleVbdz6xPaB3Vz/3foJ9OEy5nofz+nUH/k5zJX5HdFKzZ48ovWyeL/C+Loy5eU8EaAq+33KqkOH2U1jlaiGJgJMwRygGpyEB1hfn/ai9lVLiNRK39rAD7zRR1qu/LdZQq9S16d99c5JkQp6yVv1vRrmEbdHkTCIwSPxYIs7dk0qWupR/Fjuk8PHhRZREEUg4Ez8OCqYR34kz9KXwJ8a1s30vysOuMnrMRbr9s/m8eu61HbrtOdYiqZpkL8i+e9+hZlOW6XXqhEqbPVtPhVq0gIaQ4lDcuxYved8ATFGxLSyPas8CSIeOEDjDqX5tyKDQQyMf2UhZXXPndbDKrJh8Rc0/rudHmnGaSR0G24ehKcLn8Pzf45B8Qw+KI36xobIlZv+zx1nFtOlUvrEq+5yAKdNRlGZ4wtFiDUnocqsSp/GUsBxksyVRslLwL7zA1l6Ys/VsfLhtf+exXx3akxHH6qJaywGjgUh7ZEjhucgvC2DXaGFaWLNJBTnwAaebH8ZE2LXdUjWgpj2H6f4w6nQdOTRVDVMOvdDyqFrq7YXHjnghgLtnEzSyv9j2JIy81W/J9KaYL7B7qeSGceWhnrXAJtVNNufP+8j59QJJ15zvJ7foNVyaYLCjGOiP9V2w3hOZ/A1GcLpmEtWLUaAjlD7/sULW7bfR0iZKwgKrzNyq2q0WOWvIzaixPAefBwS8f6myDz9gr/GiVP//0fHWE6yaEJd6K7AF97u+mWwZbr71mmy126mgAo4cwiv69MAduG7/2gm8+w78WQbBIalfbYcGHdN3vV1UL+FwjLGh+Q1Sq1X1m7ryyYe26Txo0FGhSguEapy5rcu0M/fZu3QSP1kOi7KdNsI25YyOJJlsXwv/QN6xznLji2tJ1dLw4+KLQqKP7JK99divaNWxx4m1donOqNUTHt4v+1/wzozICK4u92nPVOozHgbGZDeK/cNzn487zeYwWJrSatw2OcL5+fs6oEdMFtlgAAAA=='
+    );
+
+    const mobility = image(
+      'UklGRnwCAABXRUJQVlA4IHACAACwDgCdASqGAEMAPsFgqU+npaOiJRkpQPAYCWkAEVHTpjnxwEqbR4+ql/d+Nb6n9g3pRDimJ7+TNrBS5n+FK+tTYqFl+OvUGYs6oAlMkYvuCb+f6WQktxXKCARknyJ5u3yJ0xvIHQ1IQ9SeSjT6pb8LXLUilNwVOYx5jlx0EWgA/vWHJFSQDHSYifsprVV6CM4yXvwomLtKkCzLLpGTBzCUmbByopnZEf3jMlM6adHyZOc7JLroP69V896GbUEE9maNKd7NlsmYWhRDiIN/bPJ8pY/OheV//DtHmkGJHRaRDHzcNUWf1hegFbeHIAsE0Jz/FtgrE/4HisAM468moqeMiV8OdUzz9lf4+VZyp219wAX3JFphI+Ed3ZgNQocYfMLr3LcyqVHnomlu82bePdFaG/nfDPBLTCwQO28+f/JZK2ezQSZYJoIwEleyNSeZzF97M9B9A09YMD5GJ2T6VMejvyQ2QEwY1cgGeABbN079en6G90NdDjiguPLvt264zqRvcA+/nez/VedPLqAk6g3L4FcZfMfD8rcrDwg90UuC8a9Jbr7siFdSKwjQ4cNTYhSNPYCvbsYOoP/LYQHcPMA3qQ8MIZ0zvjrCtuUNba6j0SQ5u+5bFDyS4eWmPJEEpcB/+X6QOLqaqEv0qWW5BDYYp69nqurzzD8iu9eDvGeZCzvKo5IixyVx8m2yoXV8hRDWNENgXnrlMJ9Yb9SHfX9Dmve7zWzpeuIkRm3PTe21m5sPQ1vp/9IzSK/INCConePOVMvTTmy4PMFhCj37zoCwyAFoipHFiHW1pKNMnnGqWGjPZ8M4pMb7ce0Uq6uhAAA='
+    );
+
+    const smoke = image(
+      'UklGRtYCAABXRUJQVlA4IMoCAACQFwCdASq0AH8APwF4s1SrJzUxJrTZ4qAgCWctgFgLnGULSfoZQDk62aRbzV094+1kB6qxo8WimAjeMo51fXadUXTsbU+kArGz43jc5vNJCiyb5hkZFNKd0P5aNMheRXSWdx8illwhSiQ06ayJRGRDgWukew642DQa3xM4gwKB344LK+pQXvpcmDlaMa6uJ3WWCymk9tvtz83R5bxVhMZTRV+hCD67lR1607uv3TxF8Ibjk3u0MMEZdIV7vk5F7Sru9GeqAAD+8WiWVur7Th2oNV443ehhsI1YpUh2qf3KZzLhJPlEIkKJQrTaMhta8kmTNAUzF/E5A6nRjw883kKikZgpiUr+EY9uYV98qH6ug/bKQhD8fJhx9RAYz6gkNXuAVGtl0VdmHmo/qcEJchN4SZpiUjMqMaikXoKvR4kwbnzPzz9nmiQyuE6wvt7S3DHwIx/PkRyJKSOwOVgtduTaHSSXaYOdSrVHPA4RibL/aOMlEMKGReoBGnJoe3cF0C0NEPJcZweRPrx6oJwEafJVgYPeQrb4ulZZzznVgejPJrSsgG5X+QjSDaiEitzcLuCI0ZuAYYnTm4AYCjTfpXBCcfs/9QAjJ7aqj0HWoSvmqmDhxjpKYOzZb22YXJvPxCtrom+PQTWp0h2kwJcb78X7zFMw52J4wEDEAh0mjFpso6o4kIHQ+M921n+ZqZPrpzLdFgEy9pCP0Jm/xTQduxbtRaHiDj4YwoqDHCv9onxuK0LO4c2dCae4+ErbqzZUCeX9U6NcgBS4HFbEgWDN5huNK4n3KExvrkRwYEzBMuYOU0WV+EgRrevQWLwKLiPnv22gQg35bE15qywAkh79DXCyk8ldyzOlZ1jUAy4QDVPP7Sw87XV+0UdGpcbtnN7UBCaTWogiVsVXIPioePEIKjy4rwDLn8w57KXJw6RYLtFR5cpCMwadQ+GkAAA='
+    );
+
+    /* PACKAGES */
+
+    let old = hero.querySelector(
+      '[href="#packages"],[aria-label="Packages"]'
+    );
+
+    if (!old) {
+      old = Array.from(
+        hero.querySelectorAll('.tile')
+      ).find(el =>
+        Math.abs(
+          parseFloat(el.style.left) - 63.473054
+        ) < 0.1
+      );
+    }
+
+    const tile = document.createElement('div');
+
+    tile.className = 'tile';
+    tile.style.cssText =
+      'position:absolute;' +
+      'left:63.473054%;top:0;' +
+      'width:12.917023%;height:7.193120%;' +
+      'pointer-events:none;' +
+      'display:block!important;';
+
+    tile.style.backgroundImage =
+      'url("' + packages + '")';
+
+    tile.style.backgroundSize = '100% 100%';
+
+    tile.setAttribute('aria-hidden', 'true');
+
+    if (old) old.replaceWith(tile);
+    else hero.appendChild(tile);
+
+    document.querySelectorAll(
+      'a[href="#packages"],' +
+      'button[aria-label="Packages"]'
+    ).forEach(el => el.remove());
+
+    /* MAIN PAGE ICONS */
+
+    function replaceImage(selector, source) {
+      const target = hero.querySelector(selector);
+      if (!target) return;
+
+      const img = target.querySelector('img');
+
+      if (img) {
+        img.src = source;
+      } else {
+        target.style.backgroundImage =
+          'url("' + source + '")';
+        target.style.backgroundSize = '100% 100%';
+      }
+    }
+
+    replaceImage(
+      '[href="#padwork"],[aria-label="Boxing Padwork"]',
+      boxing
+    );
+
+    replaceImage(
+      '[href="#mobility"],[aria-label="Mobility"]',
+      mobility
+    );
+
+    /* SMOKE AND ORIGINAL INTRO */
+
+    let section = document.getElementById(
+      'bhm-intro-section'
+    );
+
+    if (!section) {
+      section = document.createElement('section');
+      section.id = 'bhm-intro-section';
+
+      hero.insertAdjacentElement(
+        'afterend', section
+      );
+    }
+
+    section.style.backgroundImage =
+      'url("' + smoke + '")';
+
+    section.innerHTML =
+      '<video autoplay muted loop playsinline ' +
+      'preload="auto" disablepictureinpicture>' +
+      '<source src="./bahman-intro.mp4" ' +
+      'type="video/mp4">' +
+      '</video>';
+
+    const video = section.querySelector('video');
+
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+
+    function update() {
+      const hash = location.hash.toLowerCase();
+
+      const home =
+        !hash ||
+        hash === '#home' ||
+        hash === '#';
+
+      const visible =
+        home &&
+        !hero.hidden &&
+        getComputedStyle(hero).display !== 'none';
+
+      section.style.display =
+        visible ? 'block' : 'none';
+
+      section.style.minHeight =
+        Math.max(
+          260,
+          window.innerHeight -
+          hero.getBoundingClientRect().height
+        ) + 'px';
+
+      if (visible) {
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    }
+
+    window.addEventListener('resize', update);
+    window.addEventListener('hashchange', update);
+
+    update();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener(
+      'DOMContentLoaded', start
+    );
+  } else {
+    start();
+  }
+})();
+</script>
