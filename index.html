@@ -1027,7 +1027,12 @@ background:#151515;color:#fff;font:inherit;
 #bhNew .nav button{width:auto}
 #bhNew .price{font-size:30px;font-weight:bold;margin:8px 0}
 #bhNew .save{background:#252525;text-align:center;padding:10px;margin:10px 0}
-#bhNew .logo{display:block;max-width:180px;max-height:120px;margin:15px auto}
+#bhNew .logo{display:block;width:100%;max-width:180px;max-height:120px;margin:15px auto;clip-path:inset(0 8% 0 0);transform:translateX(4%)}
+#bhNew button.bn-direction{display:grid;grid-template-columns:36px minmax(0,1fr) 36px;align-items:center;gap:8px;text-align:center;min-height:64px}
+#bhNew .bn-icon{display:flex;align-items:center;justify-content:center}
+#bhNew .bn-direction svg{width:32px;height:32px;margin:0}
+#bhNew .bn-original-icon{mix-blend-mode:screen}
+#bhNew .bn-arrow{text-align:right;font-size:20px}
 #bhNew del{color:#999}
 #bhNew label{display:block;margin-top:12px}
 #bhNew svg{width:25px;height:25px;vertical-align:middle;margin-right:10px}
@@ -1058,6 +1063,11 @@ location:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1116 0z"/><circle cx="12
 };
 
 function icon(k){
+const original={boxing:"UklGRqoDAABXRUJQVlA4IJ4DAAAQEwCdASqFAEMAPsFWpU8npCMiJbgKmPAYCWkAFtJXTvmOIey2/O+OXfTKB+zeZn1o5UnwNzrX9n49Pq/2CiU/VyvHTumCv/fYrm28RbmegrGBdgBbIDZ2w0+osiDhPlUP9D2RstAo6E95kQPQuNYudwXIs79yU9T9IwwMZFojpbT7Yyf1pIpRX6s68SYXhylrAJE+YAC9MLmOEXXp+cJi4AD+91XwrWc8WTP0pr+vDafgFdhn4jleVbdz6xPaB3Vz/3foJ9OEy5nofz+nUH/k5zJX5HdFKzZ48ovWyeL/C+Loy5eU8EaAq+33KqkOH2U1jlaiGJgJMwRygGpyEB1hfn/ai9lVLiNRK39rAD7zRR1qu/LdZQq9S16d99c5JkQp6yVv1vRrmEbdHkTCIwSPxYIs7dk0qWupR/Fjuk8PHhRZREEUg4Ez8OCqYR34kz9KXwJ8a1s30vysOuMnrMRbr9s/m8eu61HbrtOdYiqZpkL8i+e9+hZlOW6XXqhEqbPVtPhVq0gIaQ4lDcuxYved8ATFGxLSyPas8CSIeOEDjDqX5tyKDQQyMf2UhZXXPndbDKrJh8Rc0/rudHmnGaSR0G24ehKcLn8Pzf45B8Qw+KI36xobIlZv+zx1nFtOlUvrEq+5yAKdNRlGZ4wtFiDUnocqsSp/GUsBxksyVRslLwL7zA1l6Ys/VsfLhtf+exXx3akxHH6qJaywGjgUh7ZEjhucgvC2DXaGFaWLNJBTnwAaebH8ZE2LXdUjWgpj2H6f4w6nQdOTRVDVMOvdDyqFrq7YXHjnghgLtnEzSyv9j2JIy81W/J9KaYL7B7qeSGceWhnrXAJtVNNufP+8j59QJJ15zvJ7foNVyaYLCjGOiP9V2w3hOZ/A1GcLpmEtWLUaAjlD7/sULW7bfR0iZKwgKrzNyq2q0WOWvIzaixPAefBwS8f6myDz9gr/GiVP//0fHWE6yaEJd6K7AF97u+mWwZbr71mmy126mgAo4cwiv69MAduG7/2gm8+w78WQbBIalfbYcGHdN3vV1UL+FwjLGh+Q1Sq1X1m7ryyYe26Txo0FGhSguEapy5rcu0M/fZu3QSP1kOi7KdNsI25YyOJJlsXwv/QN6xznLji2tJ1dLw4+KLQqKP7JK99divaNWxx4m1donOqNUTHt4v+1/wzozICK4u92nPVOozHgbGZDeK/cNzn487zeYwWJrSatw2OcL5+fs6oEdMFtlgAAAA==",mobility:"UklGRnwCAABXRUJQVlA4IHACAACwDgCdASqGAEMAPsFgqU+npaOiJRkpQPAYCWkAEVHTpjnxwEqbR4+ql/d+Nb6n9g3pRDimJ7+TNrBS5n+FK+tTYqFl+OvUGYs6oAlMkYvuCb+f6WQktxXKCARknyJ5u3yJ0xvIHQ1IQ9SeSjT6pb8LXLUilNwVOYx5jlx0EWgA/vWHJFSQDHSYifsprVV6CM4yXvwomLtKkCzLLpGTBzCUmbByopnZEf3jMlM6adHyZOc7JLroP69V896GbUEE9maNKd7NlsmYWhRDiIN/bPJ8pY/OheV//DtHmkGJHRaRDHzcNUWf1hegFbeHIAsE0Jz/FtgrE/4HisAM468moqeMiV8OdUzz9lf4+VZyp219wAX3JFphI+Ed3ZgNQocYfMLr3LcyqVHnomlu82bePdFaG/nfDPBLTCwQO28+f/JZK2ezQSZYJoIwEleyNSeZzF97M9B9A09YMD5GJ2T6VMejvyQ2QEwY1cgGeABbN079en6G90NdDjiguPLvt264zqRvcA+/nez/VedPLqAk6g3L4FcZfMfD8rcrDwg90UuC8a9Jbr7siFdSKwjQ4cNTYhSNPYCvbsYOoP/LYQHcPMA3qQ8MIZ0zvjrCtuUNba6j0SQ5u+5bFDyS4eWmPJEEpcB/+X6QOLqaqEv0qWW5BDYYp69nqurzzD8iu9eDvGeZCzvKo5IixyVx8m2yoXV8hRDWNENgXnrlMJ9Yb9SHfX9Dmve7zWzpeuIkRm3PTe21m5sPQ1vp/9IzSK/INCConePOVMvTTmy4PMFhCj37zoCwyAFoipHFiHW1pKNMnnGqWGjPZ8M4pMb7ce0Uq6uhAAA="};
+if(original[k]){
+const w=k==="boxing"?133:134;
+return '<svg class="bn-original-icon" viewBox="45 0 45 32" aria-hidden="true"><image href="data:image/webp;base64,'+original[k]+'" width="'+w+'" height="67"/></svg>';
+}
 return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+paths[k]+'</svg>';
 }
 
@@ -1095,6 +1105,10 @@ return n.toLocaleString("en-US")+" AED";
 }
 
 function btn(label,action,cls="",disabled=false){
+if(/^BN\.(program|format)\(/.test(action)){
+const match=label.match(/^(<svg[\s\S]*?<\/svg>)([\s\S]*?)\s*→$/);
+if(match){cls+=" bn-direction";label='<span class="bn-icon">'+match[1]+'</span><span>'+match[2]+'</span><span class="bn-arrow" aria-hidden="true">→</span>';}
+}
 return '<button type="button" class="'+cls+'" '+(disabled?'disabled':'onclick="'+action+'"')+'>'+label+'</button>';
 }
 
@@ -1147,7 +1161,7 @@ if(p===0){
 html+='<p>90–120 minutes per session. Flexible locations. Individual programme.</p>'+
 btn("VIEW PROGRAMMES →","BN.all()","white");
 }else{
-html+=btn(icon("fitness")+formats[0]+" →","BN.format(0)");
+html+=btn(icon(programs[p][1])+formats[0]+" →","BN.format(0)");
 html+=btn(icon("location")+formats[1]+" →","BN.format(1)");
 if(p!==1){
 html+=btn(icon("crown")+formats[2]+" →","BN.format(2)");
@@ -1396,6 +1410,10 @@ a[aria-label="Packages" i] {
 <style>
 #bhm-intro-section {
   position: relative;
+  margin-top:-20px;
+  padding-top:20px;
+  -webkit-mask-image:linear-gradient(to bottom,transparent,black 28px);
+  mask-image:linear-gradient(to bottom,transparent,black 28px);
   width: 100%;
   overflow: hidden;
   background-color: #101010;
