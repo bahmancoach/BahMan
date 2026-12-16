@@ -999,3 +999,346 @@ else BF.program(routes[href]);
 
 })();
 </script>
+
+<style>
+#bhFinal,#bh2026,#bh-training{display:none!important}
+#bhNew{
+position:fixed;inset:0;z-index:2147483647;
+background:#080808;color:#fff;overflow:auto;
+font-family:Arial,sans-serif;text-align:left;
+}
+#bhNew *{box-sizing:border-box}
+#bhNew .wrap{max-width:620px;margin:auto;padding:20px 18px 60px}
+#bhNew h1{text-align:center;font-size:24px;letter-spacing:2px}
+#bhNew h2{font-size:19px;letter-spacing:1px}
+#bhNew p{color:#bbb;font-size:14px;line-height:1.6}
+#bhNew button,#bhNew input,#bhNew textarea,#bhNew select{
+width:100%;padding:14px;margin:5px 0;
+border:1px solid #666;border-radius:7px;
+background:#151515;color:#fff;font:inherit;
+}
+#bhNew button{cursor:pointer}
+#bhNew button:disabled{color:#888;background:#252525;cursor:default}
+#bhNew .white,#bhNew .active{background:#fff;color:#000;font-weight:bold}
+#bhNew .card{border:1px solid #555;border-radius:10px;background:#111;padding:18px;margin:14px 0}
+#bhNew .tabs{display:flex;gap:7px}
+#bhNew .tabs button{padding:12px 4px;font-size:13px}
+#bhNew .nav{display:flex;justify-content:space-between}
+#bhNew .nav button{width:auto}
+#bhNew .price{font-size:30px;font-weight:bold;margin:8px 0}
+#bhNew .save{background:#252525;text-align:center;padding:10px;margin:10px 0}
+#bhNew .logo{display:block;max-width:180px;max-height:120px;margin:15px auto}
+#bhNew del{color:#999}
+#bhNew label{display:block;margin-top:12px}
+#bhNew svg{width:25px;height:25px;vertical-align:middle;margin-right:10px}
+</style>
+
+<script>
+(function(){
+const programs=[
+["ALL-IN-ONE TRAINING","crown",
+"Complete physical transformation through a personalised training programme combining fitness, boxing, kickboxing, running, mobility, coordination, strength and endurance. Improve posture, freedom of movement and overall athletic performance. Your coach designs the entire programme."],
+["PERSONAL FITNESS","fitness",
+"Muscle development, body transformation, strength, weight management and functional fitness."],
+["BOXING & KICKBOXING PADWORK","boxing",
+"Punches, kicks, striking technique, speed, accuracy, reaction, footwork, balance and conditioning."],
+["MOBILITY, COORDINATION & ACROBATICS","mobility",
+"Flexibility, stretching, spinal and joint mobility, posture improvement, balance, coordination, body control and basic acrobatics. Adapted exercises for sedentary lifestyles may help reduce muscle tension, stiffness and lower-back discomfort."],
+["STRENGTH & CONDITIONING","strength",
+"Explosive power, strength, HIIT, circuit training, functional fitness and muscular and cardiovascular endurance."]
+];
+
+const paths={
+crown:'<path d="M3 6l5 5 4-7 4 7 5-5-3 13H6z"/>',
+fitness:'<path d="M6 5v14M18 5v14M3 9v6M21 9v6M6 12h12"/>',
+boxing:'<path d="M7 21v-5L4 12V7a3 3 0 016-1V4a3 3 0 016 0v3a3 3 0 014 3v4l-4 3v4z"/>',
+mobility:'<circle cx="12" cy="4" r="2"/><path d="M12 7v7m-7-4 7-3 7 3M12 14l-6 7m6-7 6 7"/>',
+strength:'<path d="M13 2L4 14h7l-1 8 10-12h-8z"/>',
+location:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1116 0z"/><circle cx="12" cy="10" r="3"/>'
+};
+
+function icon(k){
+return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+paths[k]+'</svg>';
+}
+
+const formats=[
+"PERSONAL TRAINING",
+"YOUR LOCATION",
+"PREMIUM TRAINING"
+];
+
+const rates=[
+[250,350,450],
+[350,450,550],
+[400,500,600]
+];
+
+const prices=[
+[[2700,3700,4800],[3400,4700,6100],[4800,6600,8600]],
+[[3800,4800,5900],[4800,6100,7400],[6700,8600,10500]],
+[[4300,5400,6500],[5400,6800,8100],[7700,9600,11500]]
+];
+
+const packs=[
+["STANDARD",12,"3 sessions per week"],
+["INTENSIVE",16,"4 sessions per week"],
+["ELITE",24,"Monday – Saturday"]
+];
+
+const durations=[60,90,120];
+
+let p=0,f=0,d=0,m=1,page="menu",order=null;
+let previousOverflow="";
+
+function money(n){
+return n.toLocaleString("en-US")+" AED";
+}
+
+function btn(label,action,cls="",disabled=false){
+return '<button type="button" class="'+cls+'" '+(disabled?'disabled':'onclick="'+action+'"')+'>'+label+'</button>';
+}
+
+function locked(){
+return p===1&&f===0;
+}
+
+function logo(){
+const img=[...document.images].find(x=>
+!x.closest("#bhNew")&&/forge your legacy/i.test(x.alt||""));
+return img?'<img class="logo" src="'+img.src+'" alt="BAHMAN">':"";
+}
+
+function render(title,body){
+let el=document.getElementById("bhNew");
+if(!el){
+previousOverflow=document.body.style.overflow;
+el=document.createElement("section");
+el.id="bhNew";
+document.body.appendChild(el);
+}
+document.body.style.overflow="hidden";
+el.innerHTML='<div class="wrap"><div class="nav">'+
+btn("← BACK","BN.back()")+btn("✕","BN.close()")+
+'</div>'+logo()+'<h1>'+title+'</h1>'+body+'</div>';
+el.scrollTop=0;
+}
+
+function action(label,i){
+return locked()
+?btn("COMING SOON","","",true)
+:btn(label+" →","BN.select("+i+")","white");
+}
+
+window.BN={
+
+menu(){
+page="menu";
+render("TRAINING",programs.map((x,i)=>
+btn(icon(x[1])+x[0]+" →","BN.program("+i+")")
+).join(""));
+},
+
+program(i){
+p=i;f=0;d=0;m=1;
+page="program";
+let html='<p>'+programs[p][2]+'</p>';
+
+if(p===0){
+html+='<p>90–120 minutes per session. Flexible locations. Individual programme.</p>'+
+btn("VIEW PROGRAMMES →","BN.all()","white");
+}else{
+html+=btn(icon("fitness")+formats[0]+" →","BN.format(0)");
+html+=btn(icon("location")+formats[1]+" →","BN.format(1)");
+if(p!==1){
+html+=btn(icon("crown")+formats[2]+" →","BN.format(2)");
+}
+}
+render(programs[p][0],html);
+},
+
+format(i){
+f=i;d=0;
+this.packages();
+},
+
+duration(i){
+d=i;
+this.packages();
+},
+
+packages(){
+page="packages";
+const rate=rates[f][d];
+
+let html='<p>'+programs[p][0]+'</p>';
+
+if(locked()){
+html+='<p>Gym-based personal training is coming soon. Explore our prices and packages.</p>';
+}else{
+html+='<p>'+[
+"Training location arranged by your coach.",
+"Training at your home, villa, private gym or preferred suitable location.",
+"Exclusive training arrangements agreed individually."
+][f]+'</p>';
+}
+
+html+='<div class="tabs">'+durations.map((v,i)=>
+btn(v+" MIN","BN.duration("+i+")",d===i?"active":"")
+).join("")+'</div>';
+
+html+='<div class="card"><h2>SINGLE SESSION</h2>'+
+'<p>'+durations[d]+' minutes</p>'+
+'<div class="price">'+money(rate)+'</div>'+
+action("BOOK NOW",-1)+'</div>';
+
+packs.forEach((x,i)=>{
+const cost=prices[f][i][d];
+html+='<div class="card"><h2>'+x[0]+'</h2>'+
+'<p>'+x[2]+'<br>'+x[1]+' sessions / 4 weeks · '+durations[d]+' min</p>'+
+'<del>'+money(x[1]*rate)+'</del>'+
+'<div class="price">'+money(cost)+'</div>'+
+'<p>'+money(Math.round(cost/x[1]))+' / session</p>'+
+'<div class="save">SAVE '+money(x[1]*rate-cost)+'</div>'+
+action("REQUEST PACKAGE",i)+'</div>';
+});
+
+html+='<p>Monthly training schedules are agreed during a personal consultation.</p>';
+render(formats[f],html);
+},
+
+period(n){
+m=n;
+this.all();
+},
+
+all(){
+page="all";
+const rate=m===1?500:m===3?450:400;
+let html='<p>'+programs[0][2]+'</p>'+
+'<p>90–120 minutes per session. Flexible training locations.</p>'+
+'<h2>PROGRAMME DURATION</h2>'+
+'<div class="tabs">'+[1,3,5].map(n=>
+btn(n+(n===1?" MONTH":" MONTHS"),
+"BN.period("+n+")",m===n?"active":"")
+).join("")+'</div>';
+
+if(m>1){
+html+='<p style="text-align:center">'+
+(m===3?"10%":"20%")+
+' SAVINGS WITH FULL PREPAYMENT</p>';
+}
+
+packs.forEach((x,i)=>{
+const count=x[1]*m;
+html+='<div class="card"><h2>'+
+icon(i===2?"crown":i===1?"strength":"fitness")+x[0]+'</h2>'+
+'<p>'+x[2]+'<br>'+count+' individual sessions</p>'+
+(m>1?'<del>'+money(count*500)+'</del>':'')+
+'<div class="price">'+money(count*rate)+'</div>'+
+'<p>'+money(rate)+' / session</p>'+
+(m>1?'<div class="save">SAVE '+money(count*(500-rate))+'</div>':'')+
+btn("APPLY FOR PROGRAMME →","BN.select("+i+")","white")+
+'</div>';
+});
+
+html+='<p>Training days, locations and programme structure are agreed during a personal consultation.</p>';
+render("ALL-IN-ONE TRAINING",html);
+},
+
+select(i){
+if(locked())return;
+const all=p===0;
+const single=i===-1;
+if(all&&single)return;
+
+order={
+program:programs[p][0],
+format:all?"Signature Programme":formats[f],
+package:single?"SINGLE SESSION":packs[i][0],
+duration:all?"90–120":durations[d],
+months:single?0:all?m:1,
+price:all?packs[i][1]*m*(m===1?500:m===3?450:400):
+single?rates[f][d]:prices[f][i][d],
+single:single
+};
+
+page="application";
+
+let html='<div class="card"><h2>'+order.package+'</h2>'+
+'<p>'+order.program+'<br>'+order.format+'<br>'+
+order.duration+' minutes'+
+(order.months?'<br>'+order.months+' month(s)':'')+'</p>'+
+'<div class="price">'+money(order.price)+'</div></div>'+
+'<form id="bnForm">'+
+'<label>Full name</label><input name="name" required placeholder="Your name">'+
+'<label>Phone / WhatsApp</label><input name="phone" type="tel" required placeholder="+971">';
+
+if(single){
+html+='<label>Preferred date</label><input name="date" type="date" required>'+
+'<label>Preferred time — Dubai time</label>'+
+'<select name="time" required><option value="">Select time</option>';
+
+for(let h=19;h<=23;h++){
+for(let min of ["00","30"]){
+const t=h+":"+min;
+html+='<option>'+t+'</option>';
+}
+}
+html+='<option value="00:00">00:00 (following midnight)</option></select>';
+
+if(f!==0){
+html+='<label>Training location</label><input name="location" required placeholder="Home, villa, gym or address">';
+}
+}
+
+html+='<label>Additional information (optional)</label>'+
+'<textarea name="notes" rows="4" placeholder="Tell me about your goals..."></textarea>'+
+'<button class="white" type="submit">'+
+(single?"REQUEST BOOKING":"REQUEST CONSULTATION")+
+'</button></form>'+
+'<p>Preview only. Online booking and payment are coming soon.</p>';
+
+render(single?"BOOK A SESSION":"PROGRAMME APPLICATION",html);
+
+document.getElementById("bnForm").addEventListener("submit",function(e){
+e.preventDefault();
+alert("Online booking is coming soon. This preview does not send or confirm a reservation.");
+});
+},
+
+back(){
+if(page==="application"){
+p===0?this.all():this.packages();
+}else if(page==="all"||page==="packages"){
+const old=p;
+this.program(old);
+}else if(page==="program"){
+this.menu();
+}else{
+this.close();
+}
+},
+
+close(){
+const el=document.getElementById("bhNew");
+if(el)el.remove();
+document.body.style.overflow=previousOverflow;
+}
+};
+
+window.addEventListener("click",function(e){
+const t=e.target.closest("button,a,[role='button']");
+if(!t||t.closest("#bhNew"))return;
+
+const label=(t.getAttribute("aria-label")||t.textContent||"").trim().toLowerCase();
+const href=t.getAttribute("href")||"";
+
+if(label==="training"||href==="#training"){
+e.preventDefault();
+e.stopImmediatePropagation();
+BN.menu();
+}
+},true);
+
+})();
+</script>
