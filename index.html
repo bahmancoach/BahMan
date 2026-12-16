@@ -1342,3 +1342,54 @@ BN.menu();
 
 })();
 </script>
+
+<style>
+a[href="#packages"],
+button[aria-label="Packages" i],
+a[aria-label="Packages" i] {
+  display: none !important;
+}
+</style>
+
+<script>
+(function(){
+
+  function cleanMenu(){
+    document.querySelectorAll('a,button').forEach(function(el){
+      if(el.closest('#bhNew')) return;
+
+      const label = (
+        el.getAttribute('aria-label') ||
+        el.textContent || ''
+      ).trim().toLowerCase();
+
+      if(label === 'packages'){
+        el.style.setProperty(
+          'display','none','important'
+        );
+      }
+    });
+  }
+
+  cleanMenu();
+
+  document.addEventListener('pointerdown', cleanMenu, true);
+
+  if(window.BF && window.BN){
+
+    window.BF.menu = function(){
+      const menu = document.getElementById('menu');
+      if(menu) menu.hidden = true;
+      window.BN.menu();
+    };
+
+    window.BF.program = function(i){
+      const menu = document.getElementById('menu');
+      if(menu) menu.hidden = true;
+      window.BN.program(i);
+    };
+
+  }
+
+})();
+</script>
