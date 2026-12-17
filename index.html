@@ -1724,31 +1724,22 @@ function run(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
 </script>
-<!-- Homepage navigation readability only -->
+<!-- Homepage navigation and seamless spacing -->
 <style>
-#home>.tile[aria-label^="BAHMAN"] img{transform:scale(1.13);transform-origin:center}
-#home>.tile[aria-label="About Me"],#home>.tile[aria-label="Training"],#home>.tile[aria-label="Contact"]{display:flex;align-items:center;justify-content:center;overflow:visible;z-index:2;color:#fff;text-decoration:none;font:700 clamp(11px,3.05vw,27px)/1 Arial,sans-serif;white-space:nowrap}
-#home>.tile[aria-label="About Me"] img,#home>.tile[aria-label="Training"] img,#home>.tile[aria-label="Contact"] img{position:absolute;inset:0;visibility:hidden}
+#home{aspect-ratio:1169/1169}
+#home>.tile[aria-label^="BAHMAN"],#home>.tile[aria-label="Menu"],#home>.tile[aria-label="About Me"],#home>.tile[aria-label="Training"],#home>.tile[aria-label="Contact"]{z-index:2;background:none!important;border:0!important;box-shadow:none!important}
+#home>.tile[aria-label^="BAHMAN"] img{transform:scale(1.10)}
+#home>.tile[aria-label="About Me"],#home>.tile[aria-label="Training"],#home>.tile[aria-label="Contact"]{display:flex;align-items:center;justify-content:center;overflow:visible;color:#fff;text-decoration:none;font:700 clamp(10px,2.8vw,27px)/1 Arial,sans-serif;white-space:nowrap}
+#home>.tile[aria-label="About Me"] img,#home>.tile[aria-label="Training"] img,#home>.tile[aria-label="Contact"] img{display:none}
 #home>.tile[aria-label="About Me"]::after{content:"ABOUT ME"}
 #home>.tile[aria-label="Training"]::after{content:"TRAINING ⌄"}
 #home>.tile[aria-label="Contact"]::after{content:"CONTACT"}
 #home>.tile[aria-label="About Me"]{left:34.217280%!important;width:18%!important}
-#home>.tile[aria-label="Training"]{left:52.217280%!important;width:22%!important}
+#home>.tile[aria-label="Training"]{left:52.217280%!important;width:23%!important}
 #home>.tile[aria-label="Contact"]{left:76.390077%!important;width:14.114628%!important}
 #home>.tile[aria-label="Fitness"],#home>.tile[aria-label="Boxing Padwork"],#home>.tile[aria-label="Mobility"],#home>.tile[aria-label="Coordination"]{display:none!important}
-#home>.bhm-icon-free-smoke{position:absolute;left:0;top:77.013292%;width:100%;height:8.600469%;pointer-events:none;object-fit:fill;display:block}
+#home>.bhm-header-unified{position:absolute;inset:0 0 auto;height:7.87%;background:#101010;z-index:1;pointer-events:none}
 </style>
 <script>
-(function(){const hero=document.getElementById('home');const source=[...hero.querySelectorAll('.tile')].find(t=>parseFloat(t.style.top)>93)?.querySelector('img');if(source){const smoke=document.createElement('img');smoke.className='bhm-icon-free-smoke';smoke.src=source.src;smoke.alt='';smoke.setAttribute('aria-hidden','true');hero.insertBefore(smoke,hero.querySelector('.menu'));}})();
-</script>
-<style>
-#home>.tile[aria-label="About Me"],#home>.tile[aria-label="Training"],#home>.tile[aria-label="Contact"]{background:transparent!important;border:0!important;box-shadow:none!important}
-#home>.bhm-nav-background{position:absolute;left:0;top:0;width:100%;height:7.193120%;background:linear-gradient(180deg,#101010,#171513 70%,#191613);pointer-events:none;z-index:1}
-#home>.tile[aria-label^="BAHMAN"],#home>.tile[aria-label="Menu"]{z-index:2}
-#home>.tile[aria-label^="BAHMAN"] img,#home>.tile[aria-label="Menu"] img{mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);-webkit-mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent)}
-#home>.bhm-icon-free-smoke{display:none!important}
-#home>.bhm-gap-blend{position:absolute;left:0;top:76.8%;width:100%;height:9.05%;pointer-events:none;z-index:1}
-</style>
-<script>
-(function(){const h=document.getElementById('home');const nav=document.createElement('div');nav.className='bhm-nav-background';h.append(nav);const top=[...h.querySelectorAll('.tile')].find(t=>Math.abs(parseFloat(t.style.top)-64.894449)<.01)?.querySelector('img');const bottom=[...h.querySelectorAll('.tile')].filter(t=>Math.abs(parseFloat(t.style.top)-85.613761)<.01);if(!top||bottom.length!==3)return;const imgs=bottom.map(t=>t.querySelector('img'));Promise.all([top,...imgs].map(i=>i.decode())).then(()=>{const c=document.createElement('canvas');c.width=1169;c.height=116;const x=c.getContext('2d');const a=document.createElement('canvas');a.width=1169;a.height=1;const q=a.getContext('2d');q.drawImage(top,0,top.naturalHeight-2,top.naturalWidth,1,0,0,1169,1);const b=document.createElement('canvas');b.width=1169;b.height=1;const z=b.getContext('2d');let pos=0;imgs.forEach((im,i)=>{const w=Math.round(parseFloat(bottom[i].style.width)*11.69);z.drawImage(im,0,0,im.naturalWidth,1,pos,0,w,1);pos+=w});x.drawImage(a,0,0,1169,116);const layer=document.createElement('canvas');layer.width=1169;layer.height=116;const l=layer.getContext('2d');l.drawImage(b,0,0,1169,116);l.globalCompositeOperation='destination-in';const g=l.createLinearGradient(0,0,0,116);g.addColorStop(0,'transparent');g.addColorStop(1,'black');l.fillStyle=g;l.fillRect(0,0,1169,116);x.drawImage(layer,0,0);c.className='bhm-gap-blend';h.append(c)}).catch(()=>{});})();
+(function(){function run(){const h=document.getElementById('home');if(!h)return;const bar=document.createElement('div');bar.className='bhm-header-unified';h.append(bar);for(const t of h.querySelectorAll(':scope > .tile')){const y=parseFloat(t.style.top),height=parseFloat(t.style.height);if(!Number.isFinite(y)||!Number.isFinite(height))continue;const scale=1279/1169;t.style.top=((y>=85.6?y-8.600469:y)*scale)+'%';t.style.height=(height*scale)+'%';}for(const im of h.querySelectorAll(':scope > .tile[aria-label^="BAHMAN"] img,:scope > .tile[aria-label="Menu"] img')){im.decode().then(()=>{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(0,0,c.width,c.height);for(let i=0;i<d.data.length;i+=4){const v=Math.max(d.data[i],d.data[i+1],d.data[i+2]);d.data[i+3]=Math.round(Math.max(0,Math.min(1,(v-48)/175))*255);d.data[i]=d.data[i+1]=d.data[i+2]=255;}x.putImageData(d,0,0);im.src=c.toDataURL();}).catch(()=>{});}const title=[...h.querySelectorAll(':scope > .tile')].find(t=>Math.abs(parseFloat(t.style.top)-64.894449*1279/1169)<.1);if(title){title.style.maskImage='linear-gradient(to bottom,#000 0%,#000 92%,transparent 100%)';title.style.webkitMaskImage=title.style.maskImage;} }if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();
 </script>
