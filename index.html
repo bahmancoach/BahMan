@@ -1724,3 +1724,20 @@ function run(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
 </script>
+<!-- Homepage navigation readability only -->
+<style>
+#home>.tile[aria-label^="BAHMAN"] img{transform:scale(1.13);transform-origin:center}
+#home>.tile[aria-label="About Me"],#home>.tile[aria-label="Training"],#home>.tile[aria-label="Contact"]{display:flex;align-items:center;justify-content:center;overflow:visible;z-index:2;color:#fff;text-decoration:none;font:700 clamp(11px,3.05vw,27px)/1 Arial,sans-serif;white-space:nowrap}
+#home>.tile[aria-label="About Me"] img,#home>.tile[aria-label="Training"] img,#home>.tile[aria-label="Contact"] img{position:absolute;inset:0;visibility:hidden}
+#home>.tile[aria-label="About Me"]::after{content:"ABOUT ME"}
+#home>.tile[aria-label="Training"]::after{content:"TRAINING ⌄"}
+#home>.tile[aria-label="Contact"]::after{content:"CONTACT"}
+#home>.tile[aria-label="About Me"]{left:34.217280%!important;width:18%!important}
+#home>.tile[aria-label="Training"]{left:52.217280%!important;width:22%!important}
+#home>.tile[aria-label="Contact"]{left:76.390077%!important;width:14.114628%!important}
+#home>.tile[aria-label="Fitness"],#home>.tile[aria-label="Boxing Padwork"],#home>.tile[aria-label="Mobility"],#home>.tile[aria-label="Coordination"]{display:none!important}
+#home>.bhm-icon-free-smoke{position:absolute;left:0;top:77.013292%;width:100%;height:8.600469%;pointer-events:none;object-fit:fill;display:block}
+</style>
+<script>
+(function(){const hero=document.getElementById('home');const source=[...hero.querySelectorAll('.tile')].find(t=>parseFloat(t.style.top)>93)?.querySelector('img');if(source){const smoke=document.createElement('img');smoke.className='bhm-icon-free-smoke';smoke.src=source.src;smoke.alt='';smoke.setAttribute('aria-hidden','true');hero.insertBefore(smoke,hero.querySelector('.menu'));}})();
+</script>
